@@ -20,9 +20,18 @@ dependencies = [
 [project.optional-dependencies]
 mysql = ["mysql-connector-python"]
 sentry = ["sentry-sdk"]  # replaces deprecated raven; see bmf/sentry.py
+test = [
+    "pytest",
+    "python-dateutil",
+    "netaddr",
+    "mysql-connector-python",
+]
 
 [project.urls]
 Homepage = "https://github.com/badmofo/bmf-python"
 
 [tool.setuptools]
 packages = ["bmf", "bmf.bottleplugin"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
