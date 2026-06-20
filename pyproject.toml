@@ -1,0 +1,28 @@
+[build-system]
+requires = ["setuptools>=61"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "bmf-python"
+version = "0.5"
+description = "Badmofo's Python Utilities"
+readme = "README.md"
+requires-python = ">=3.8"
+license = { file = "LICENSE" }
+authors = [{ name = "Lucas Ryan", email = "badmofo@gmail.com" }]
+dependencies = [
+    "bottle",
+    "scrypt",
+    "simplejson",
+    "pycryptodomex",
+]
+
+[project.optional-dependencies]
+mysql = ["mysql-connector-python"]
+sentry = ["sentry-sdk"]  # replaces deprecated raven; see bmf/sentry.py
+
+[project.urls]
+Homepage = "https://github.com/badmofo/bmf-python"
+
+[tool.setuptools]
+packages = ["bmf", "bmf.bottleplugin"]
